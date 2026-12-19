@@ -103,6 +103,28 @@
       margin-bottom: 20px;
       transition: background-color 0.25s, border-color 0.25s;
     }
+    #news-card {
+      border: 2px solid #3498db;
+      display: none;
+    }
+    .news-item {
+      background: var(--bg-sub);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      border-left: 4px solid #3498db;
+    }
+    .news-item:last-child { margin-bottom: 0; }
+    .news-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .news-title { font-weight: bold; font-size: 14px; color: var(--text-main); }
+    .news-date { font-size: 11px; color: var(--text-muted); white-space: nowrap; }
+    .news-body { font-size: 13px; color: var(--text-sub); line-height: 1.5; white-space: pre-wrap; }
     .card-header {
       display: flex;
       justify-content: space-between;
@@ -151,6 +173,12 @@
       border-radius: 12px;
       border: none;
       cursor: pointer;
+    }
+    .btn-amber {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      padding: 9px 18px;
+      font-size: 13px;
+      margin-top: 8px;
     }
     .step-list {
       list-style: none;
@@ -256,6 +284,13 @@
     <p>yourcommunicationgroup.com</p>
   </header>
   <main>
+    <div id="news-card" class="card">
+      <div class="card-header">
+        <h2>📢 最新のお知らせ</h2>
+      </div>
+      <div id="public-news-list"></div>
+    </div>
+
     <div class="card">
       <div class="card-header">
         <h2>💬 your chat (ver.1.7)</h2>
@@ -267,15 +302,16 @@
 
     <div class="card">
       <div class="card-header">
-        <h2>🚀 開発中・今後のアプリ予定</h2>
+        <h2>🚀 グループアプリ・ツール一覧</h2>
       </div>
-      <p>Your Communication Group では、日常のやり取りや情報共有を便利にする新ツールを順次企画・開発しています。</p>
+      <p>Your Communication Group では、日常のやり取りや情報共有を便利にするWebツールを開発・運営しています。</p>
       <div class="app-sub-item">
         <div class="app-sub-title">
           <span>📝 your memo（共有メモ帳）</span>
-          <span class="badge-soon">準備中</span>
+          <span class="badge-live">● 公開中</span>
         </div>
-        <div class="app-sub-desc">合言葉の番号を入れるだけで、友達や家族と買い物リストや旅行の計画をリアルタイムで共同編集できるシンプルメモアプリ。</div>
+        <div class="app-sub-desc">5桁の合言葉（000.00.yourmemo.ID）を入れるだけで、友達や家族とメモや買い物リストをリアルタイムで共有・編集できます。</div>
+        <a href="memo.html" class="btn btn-amber">your memo を開く</a>
       </div>
       <div class="app-sub-item">
         <div class="app-sub-title">
@@ -395,6 +431,36 @@
       document.getElementById("chat-link-btn").href = "https://" + user + domain + repo;
     })();
 
+    function escapeHTML(str) {
+      const d = document.createElement("div");
+      d.textContent = String(str || "");
+      return d.innerHTML;
+    }
+
+    (async function loadPublicNews() {
+      try {
+        const pid = "your-chat-d7d75";
+        const newsUrl = "https://" + pid + "-default-rtdb.firebaseio" + ".com/news.json";
+        const res = await fetch(newsUrl);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data) return;
+        const keys = Object.keys(data).reverse();
+        if (keys.length === 0) return;
+
+        const listEl = document.getElementById("public-news-list");
+        listEl.innerHTML = "";
+        keys.forEach(k => {
+          const item = data[k];
+          const div = document.createElement("div");
+          div.className = "news-item";
+          div.innerHTML = '<div class="news-head"><span class="news-title">' + escapeHTML(item.title) + '</span><span class="news-date">' + escapeHTML(item.date) + '</span></div><div class="news-body">' + escapeHTML(item.body) + '</div>';
+          listEl.appendChild(div);
+        });
+        document.getElementById("news-card").style.display = "block";
+      } catch (e) {}
+    })();
+
     const themeBtn = document.getElementById("theme-toggle");
     function applyTheme(isDark) {
       document.body.classList.toggle("dark-mode", isDark);
@@ -414,23 +480,23 @@
 
     const termsHtml = `
       <h3>第1条（適用）</h3>
-      <p>本規約は、Your Communication Group（以下「当グループ」）が提供するWebサービスおよび「your chat」（以下「本サービス」）の利用条件を定めるものです。</p>
+      <p>本規約は、Your Communication Group（以下「当グループ」）が提供するWebサービスおよび「your chat」「your memo」（以下「本サービス」）の利用条件を定めるものです。</p>
       <h3>第2条（禁止事項）</h3>
       <p>ユーザーは、本サービスの利用にあたり、以下の行為をしてはなりません。</p>
       <p>・法令または公序良俗に違反する行為<br>・他者への誹謗中傷、嫌がらせ、プライバシー侵害にあたる投稿<br>・個人情報（住所、電話番号、パスワード等）の無断公開<br>・サーバーやネットワークに過度な負荷をかける行為</p>
       <h3>第3条（免責事項）</h3>
-      <p>本サービスは現状有姿で提供されるものとし、通信障害・データ消失・ユーザー間のトラブル等について、当グループは一切の責任を負いません。チャット内のデータはルーム参加者によって削除される場合があります。</p>
+      <p>本サービスは現状有姿で提供されるものとし、通信障害・データ消失・ユーザー間のトラブル等について、当グループは一切の責任を負いません。チャットおよびメモ内のデータはルーム参加者によって削除される場合があります。</p>
       <h3>第4条（規約の変更）</h3>
       <p>当グループは、必要と判断した場合にはユーザーに通知することなく本規約を変更できるものとします。</p>
     `;
 
     const privacyHtml = `
       <h3>1. 取得する情報</h3>
-      <p>本サービスでは、会員登録やメールアドレスの登録は不要です。利用時にユーザーが任意で設定したニックネーム、ルーム番号、送信されたメッセージ・画像データ、およびお問い合わせフォームに入力された内容のみを取り扱います。</p>
+      <p>本サービスでは、会員登録やメールアドレスの登録は不要です。利用時にユーザーが任意で設定したニックネーム、ルーム番号、送信されたメッセージ・メモ・画像データ、およびお問い合わせフォームに入力された内容のみを取り扱います。</p>
       <h3>2. 端末内保存（LocalStorage）の利用</h3>
       <p>ニックネーム、テーマ設定、合言葉の履歴を保持するため、お使いのブラウザ内の保存領域（LocalStorage）を使用します。これらはブラウザの設定からいつでも削除できます。</p>
       <h3>3. データの保存と外部サービス</h3>
-      <p>チャットデータおよびお問い合わせ内容は、Google社の提供する「Firebase Realtime Database」を通じて送受信・保存されます。秘密性の高い個人情報やパスワード等は書き込まないようご注意ください。</p>
+      <p>チャット・メモデータおよびお問い合わせ内容は、Google社の提供する「Firebase Realtime Database」を通じて送受信・保存されます。秘密性の高い個人情報やパスワード等は書き込まないようご注意ください。</p>
       <h3>4. 第三者への提供</h3>
       <p>法令に基づく場合を除き、取得した情報を第三者に提供することはありません。</p>
     `;
