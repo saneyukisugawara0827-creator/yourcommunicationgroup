@@ -5,20 +5,56 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Your Communication Group</title>
   <style>
+    :root {
+      --bg-main: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-sub: #f1f5f9;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --border-col: #e2e8f0;
+      --input-bg: #ffffff;
+    }
+    body.dark-mode {
+      --bg-main: #0f172a;
+      --bg-card: #1e293b;
+      --bg-sub: #334155;
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-col: #334155;
+      --input-bg: #0f172a;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
+      background-color: var(--bg-main);
+      color: var(--text-main);
       display: flex;
       flex-direction: column;
       min-height: 100vh;
+      transition: background-color 0.25s, color 0.25s;
     }
     header {
-      background: #1e293b;
+      position: relative;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
       color: #ffffff;
-      padding: 36px 20px 30px;
+      padding: 40px 20px 32px;
       text-align: center;
+      border-bottom: 1px solid #334155;
+    }
+    #theme-toggle {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
     }
     .logo-wrap {
       display: flex;
@@ -31,7 +67,7 @@
       width: 76px;
       height: 76px;
       border-radius: 20px;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.35);
     }
     .logo-text {
       font-size: 26px;
@@ -59,20 +95,48 @@
       padding: 0 20px;
     }
     .card {
-      background: #ffffff;
+      background: var(--bg-card);
+      border: 1px solid var(--border-col);
       border-radius: 16px;
       padding: 24px;
       box-shadow: 0 4px 12px rgba(0,0,0,0.05);
       margin-bottom: 20px;
+      transition: background-color 0.25s, border-color 0.25s;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
     }
     .card h2 {
       font-size: 18px;
-      margin-bottom: 12px;
-      color: #0f172a;
+      color: var(--text-main);
     }
+    .badge-live {
+      background: rgba(46, 204, 113, 0.2);
+      color: #16a34a;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 3px 9px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+    body.dark-mode .badge-live { color: #4ade80; }
+    .badge-soon {
+      background: rgba(59, 130, 246, 0.15);
+      color: #2563eb;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 3px 9px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+    body.dark-mode .badge-soon { color: #60a5fa; }
     .card p {
       font-size: 14px;
-      color: #475569;
+      color: var(--text-sub);
       line-height: 1.6;
       margin-bottom: 16px;
     }
@@ -96,15 +160,15 @@
       font-size: 14px;
     }
     .step-list li {
-      background: #f1f5f9;
+      background: var(--bg-sub);
       padding: 12px 14px;
       border-radius: 12px;
       border-left: 4px solid #3498db;
-      color: #334155;
+      color: var(--text-main);
     }
     .step-badge {
       font-weight: bold;
-      color: #2563eb;
+      color: #3b82f6;
       margin-right: 6px;
     }
     .feature-grid {
@@ -113,52 +177,77 @@
       gap: 10px;
     }
     .feature-item {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: var(--bg-sub);
+      border: 1px solid var(--border-col);
       padding: 12px;
       border-radius: 12px;
       font-size: 13px;
       font-weight: bold;
-      color: #1e293b;
+      color: var(--text-main);
     }
-    .form-group {
-      margin-bottom: 14px;
+    .app-sub-item {
+      background: var(--bg-sub);
+      border: 1px solid var(--border-col);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
     }
+    .app-sub-item:last-child { margin-bottom: 0; }
+    .app-sub-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: bold;
+      font-size: 15px;
+      margin-bottom: 4px;
+      color: var(--text-main);
+    }
+    .app-sub-desc {
+      font-size: 13px;
+      color: var(--text-sub);
+      line-height: 1.5;
+    }
+    .form-group { margin-bottom: 14px; }
     .form-group label {
       display: block;
       font-size: 13px;
       font-weight: bold;
-      color: #334155;
+      color: var(--text-sub);
       margin-bottom: 5px;
     }
     .form-control {
       width: 100%;
       padding: 10px 12px;
-      border: 1px solid #cbd5e1;
+      background: var(--input-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border-col);
       border-radius: 10px;
       font-size: 15px;
       font-family: inherit;
       outline: none;
     }
-    .form-control:focus {
-      border-color: #3498db;
-    }
-    #contact-status {
-      font-size: 13px;
-      font-weight: bold;
-      margin-top: 12px;
-      display: none;
-    }
+    .form-control:focus { border-color: #3498db; }
+    #contact-status { font-size: 13px; font-weight: bold; margin-top: 12px; display: none; }
     footer {
       text-align: center;
-      padding: 20px;
+      padding: 24px 20px;
       font-size: 12px;
-      color: #94a3b8;
+      color: var(--text-muted);
     }
+    .legal-links { display: flex; justify-content: center; gap: 16px; margin-bottom: 10px; }
+    .legal-btn { background: none; border: none; color: #3b82f6; text-decoration: underline; font-size: 12px; cursor: pointer; }
+    #legal-modal { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.8); z-index: 999; justify-content: center; align-items: center; padding: 20px; }
+    .modal-box { background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-col); border-radius: 18px; max-width: 520px; width: 100%; max-height: 82vh; display: flex; flex-direction: column; overflow: hidden; }
+    .modal-header { padding: 16px 20px; background: var(--bg-sub); border-bottom: 1px solid var(--border-col); display: flex; justify-content: space-between; align-items: center; font-weight: bold; font-size: 16px; }
+    #modal-close { background: none; border: none; font-size: 18px; color: var(--text-muted); cursor: pointer; padding: 0 4px; }
+    #modal-body { padding: 20px; overflow-y: auto; font-size: 13px; color: var(--text-sub); line-height: 1.7; }
+    #modal-body h3 { font-size: 14px; color: var(--text-main); margin: 14px 0 6px; }
+    #modal-body h3:first-child { margin-top: 0; }
   </style>
 </head>
 <body>
   <header>
+    <button type="button" id="theme-toggle">🌓 ダークモード</button>
     <div class="logo-wrap">
       <img id="group-logo" src="" alt="YOUR Logo">
       <span class="logo-text">YOUR</span>
@@ -168,13 +257,39 @@
   </header>
   <main>
     <div class="card">
-      <h2>💬 your chat (ver.1.7)</h2>
+      <div class="card-header">
+        <h2>💬 your chat (ver.1.7)</h2>
+        <span class="badge-live">● 公開中</span>
+      </div>
       <p>アプリストアからのインストールや面倒な会員登録は一切不要。5桁の数字（000.00.yourchat.ID）で友達と今すぐつながるリアルタイムチャットです。</p>
       <a id="chat-link-btn" href="#" class="btn">your chat を開く</a>
     </div>
 
     <div class="card">
-      <h2>📖 使い方ガイド（3ステップ）</h2>
+      <div class="card-header">
+        <h2>🚀 開発中・今後のアプリ予定</h2>
+      </div>
+      <p>Your Communication Group では、日常のやり取りや情報共有を便利にする新ツールを順次企画・開発しています。</p>
+      <div class="app-sub-item">
+        <div class="app-sub-title">
+          <span>📝 your memo（共有メモ帳）</span>
+          <span class="badge-soon">準備中</span>
+        </div>
+        <div class="app-sub-desc">合言葉の番号を入れるだけで、友達や家族と買い物リストや旅行の計画をリアルタイムで共同編集できるシンプルメモアプリ。</div>
+      </div>
+      <div class="app-sub-item">
+        <div class="app-sub-title">
+          <span>📅 your schedule（日程調整ツール）</span>
+          <span class="badge-soon">企画中</span>
+        </div>
+        <div class="app-sub-desc">ログイン不要でURLをグループに貼るだけで、みんなの空いている日を〇△×で集計できるスケジュール調整ツール。</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>📖 your chat の使い方（3ステップ）</h2>
+      </div>
       <ul class="step-list">
         <li><span class="step-badge">STEP 1</span><strong>名前を決める</strong>：初回起動時にチャットで使うニックネームを入力します（いつでも変更可能）。</li>
         <li><span class="step-badge">STEP 2</span><strong>合言葉（5桁番号）で入室</strong>：「合言葉」ボタンから5桁の数字を入力するか、自動発行して友達に教えます。</li>
@@ -183,7 +298,9 @@
     </div>
 
     <div class="card">
-      <h2>✨ 主な機能・特徴</h2>
+      <div class="card-header">
+        <h2>✨ 主な機能・特徴</h2>
+      </div>
       <div class="feature-grid">
         <div class="feature-item">🔢 5桁番号の専用ルーム</div>
         <div class="feature-item">📊 リアルタイム投票</div>
@@ -197,8 +314,10 @@
     </div>
 
     <div class="card">
-      <h2>✉️ お問い合わせ・ご要望</h2>
-      <p>不具合の報告や「こんな機能が欲しい！」というアイデアがあれば、こちらからいつでもお送りください。</p>
+      <div class="card-header">
+        <h2>✉️ お問い合わせ・アプリのリクエスト</h2>
+      </div>
+      <p>不具合の報告や「こんなアプリ・機能が欲しい！」というアイデアがあれば、こちらからいつでもお送りください。</p>
       <form id="contact-form">
         <div class="form-group">
           <label for="c-name">お名前（ニックネーム）</label>
@@ -214,14 +333,30 @@
     </div>
 
     <div class="card">
-      <h2>📌 グループについて</h2>
+      <div class="card-header">
+        <h2>📌 グループについて</h2>
+      </div>
       <p style="margin-bottom:0;">人と人とのコミュニケーションをもっと楽しく、身近にするWebツールやアプリを開発・運営しています。</p>
     </div>
   </main>
 
   <footer>
+    <div class="legal-links">
+      <button type="button" class="legal-btn" id="open-terms">利用規約</button>
+      <button type="button" class="legal-btn" id="open-privacy">プライバシーポリシー</button>
+    </div>
     &copy; 2026 Your Communication Group
   </footer>
+
+  <div id="legal-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span id="modal-title">利用規約</span>
+        <button type="button" id="modal-close">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
   <script>
     (function() {
       const c = document.createElement("canvas");
@@ -259,6 +394,63 @@
       const repo = "/Your-chat-ver.1.7/";
       document.getElementById("chat-link-btn").href = "https://" + user + domain + repo;
     })();
+
+    const themeBtn = document.getElementById("theme-toggle");
+    function applyTheme(isDark) {
+      document.body.classList.toggle("dark-mode", isDark);
+      themeBtn.textContent = isDark ? "☀️ ライトモード" : "🌓 ダークモード";
+    }
+    let isDark = localStorage.getItem("ycgDarkMode") === "true";
+    applyTheme(isDark);
+    themeBtn.addEventListener("click", () => {
+      isDark = !isDark;
+      localStorage.setItem("ycgDarkMode", isDark);
+      applyTheme(isDark);
+    });
+
+    const legalModal = document.getElementById("legal-modal");
+    const modalTitle = document.getElementById("modal-title");
+    const modalBody = document.getElementById("modal-body");
+
+    const termsHtml = `
+      <h3>第1条（適用）</h3>
+      <p>本規約は、Your Communication Group（以下「当グループ」）が提供するWebサービスおよび「your chat」（以下「本サービス」）の利用条件を定めるものです。</p>
+      <h3>第2条（禁止事項）</h3>
+      <p>ユーザーは、本サービスの利用にあたり、以下の行為をしてはなりません。</p>
+      <p>・法令または公序良俗に違反する行為<br>・他者への誹謗中傷、嫌がらせ、プライバシー侵害にあたる投稿<br>・個人情報（住所、電話番号、パスワード等）の無断公開<br>・サーバーやネットワークに過度な負荷をかける行為</p>
+      <h3>第3条（免責事項）</h3>
+      <p>本サービスは現状有姿で提供されるものとし、通信障害・データ消失・ユーザー間のトラブル等について、当グループは一切の責任を負いません。チャット内のデータはルーム参加者によって削除される場合があります。</p>
+      <h3>第4条（規約の変更）</h3>
+      <p>当グループは、必要と判断した場合にはユーザーに通知することなく本規約を変更できるものとします。</p>
+    `;
+
+    const privacyHtml = `
+      <h3>1. 取得する情報</h3>
+      <p>本サービスでは、会員登録やメールアドレスの登録は不要です。利用時にユーザーが任意で設定したニックネーム、ルーム番号、送信されたメッセージ・画像データ、およびお問い合わせフォームに入力された内容のみを取り扱います。</p>
+      <h3>2. 端末内保存（LocalStorage）の利用</h3>
+      <p>ニックネーム、テーマ設定、合言葉の履歴を保持するため、お使いのブラウザ内の保存領域（LocalStorage）を使用します。これらはブラウザの設定からいつでも削除できます。</p>
+      <h3>3. データの保存と外部サービス</h3>
+      <p>チャットデータおよびお問い合わせ内容は、Google社の提供する「Firebase Realtime Database」を通じて送受信・保存されます。秘密性の高い個人情報やパスワード等は書き込まないようご注意ください。</p>
+      <h3>4. 第三者への提供</h3>
+      <p>法令に基づく場合を除き、取得した情報を第三者に提供することはありません。</p>
+    `;
+
+    document.getElementById("open-terms").addEventListener("click", () => {
+      modalTitle.textContent = "利用規約";
+      modalBody.innerHTML = termsHtml;
+      legalModal.style.display = "flex";
+    });
+    document.getElementById("open-privacy").addEventListener("click", () => {
+      modalTitle.textContent = "プライバシーポリシー";
+      modalBody.innerHTML = privacyHtml;
+      legalModal.style.display = "flex";
+    });
+    document.getElementById("modal-close").addEventListener("click", () => {
+      legalModal.style.display = "none";
+    });
+    legalModal.addEventListener("click", e => {
+      if (e.target === legalModal) legalModal.style.display = "none";
+    });
 
     const contactForm = document.getElementById("contact-form");
     const statusEl = document.getElementById("contact-status");
