@@ -103,10 +103,7 @@
       margin-bottom: 20px;
       transition: background-color 0.25s, border-color 0.25s;
     }
-    #news-card {
-      border: 2px solid #3498db;
-      display: none;
-    }
+    #news-card { border: 2px solid #3498db; display: none; }
     .news-item {
       background: var(--bg-sub);
       border-radius: 12px;
@@ -115,27 +112,12 @@
       border-left: 4px solid #3498db;
     }
     .news-item:last-child { margin-bottom: 0; }
-    .news-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
+    .news-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
     .news-title { font-weight: bold; font-size: 14px; color: var(--text-main); }
     .news-date { font-size: 11px; color: var(--text-muted); white-space: nowrap; }
     .news-body { font-size: 13px; color: var(--text-sub); line-height: 1.5; white-space: pre-wrap; }
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      gap: 8px;
-    }
-    .card h2 {
-      font-size: 18px;
-      color: var(--text-main);
-    }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
+    .card h2 { font-size: 18px; color: var(--text-main); }
     .badge-live {
       background: rgba(46, 204, 113, 0.2);
       color: #16a34a;
@@ -146,22 +128,7 @@
       white-space: nowrap;
     }
     body.dark-mode .badge-live { color: #4ade80; }
-    .badge-soon {
-      background: rgba(59, 130, 246, 0.15);
-      color: #2563eb;
-      font-size: 11px;
-      font-weight: bold;
-      padding: 3px 9px;
-      border-radius: 12px;
-      white-space: nowrap;
-    }
-    body.dark-mode .badge-soon { color: #60a5fa; }
-    .card p {
-      font-size: 14px;
-      color: var(--text-sub);
-      line-height: 1.6;
-      margin-bottom: 16px;
-    }
+    .card p { font-size: 14px; color: var(--text-sub); line-height: 1.6; margin-bottom: 16px; }
     .btn {
       display: inline-block;
       background: linear-gradient(135deg, #3498db, #2ecc71);
@@ -174,94 +141,25 @@
       border: none;
       cursor: pointer;
     }
-    .btn-amber {
-      background: linear-gradient(135deg, #f59e0b, #ea580c);
-      padding: 9px 18px;
-      font-size: 13px;
-      margin-top: 8px;
-    }
-    .step-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 14px;
-    }
-    .step-list li {
-      background: var(--bg-sub);
-      padding: 12px 14px;
-      border-radius: 12px;
-      border-left: 4px solid #3498db;
-      color: var(--text-main);
-    }
-    .step-badge {
-      font-weight: bold;
-      color: #3b82f6;
-      margin-right: 6px;
-    }
-    .feature-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .feature-item {
-      background: var(--bg-sub);
-      border: 1px solid var(--border-col);
-      padding: 12px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: bold;
-      color: var(--text-main);
-    }
-    .app-sub-item {
-      background: var(--bg-sub);
-      border: 1px solid var(--border-col);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 10px;
-    }
+    .btn-sm { padding: 9px 18px; font-size: 13px; margin-top: 10px; }
+    .btn-amber { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+    .btn-green { background: linear-gradient(135deg, #10b981, #059669); }
+    .btn-blue { background: linear-gradient(135deg, #2563eb, #3b82f6); }
+    .step-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+    .step-list li { background: var(--bg-sub); padding: 12px 14px; border-radius: 12px; border-left: 4px solid #3498db; color: var(--text-main); }
+    .step-badge { font-weight: bold; color: #3b82f6; margin-right: 6px; }
+    .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .feature-item { background: var(--bg-sub); border: 1px solid var(--border-col); padding: 12px; border-radius: 12px; font-size: 13px; font-weight: bold; color: var(--text-main); }
+    .app-sub-item { background: var(--bg-sub); border: 1px solid var(--border-col); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
     .app-sub-item:last-child { margin-bottom: 0; }
-    .app-sub-title {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: bold;
-      font-size: 15px;
-      margin-bottom: 4px;
-      color: var(--text-main);
-    }
-    .app-sub-desc {
-      font-size: 13px;
-      color: var(--text-sub);
-      line-height: 1.5;
-    }
+    .app-sub-title { display: flex; justify-content: space-between; align-items: center; font-weight: bold; font-size: 15px; margin-bottom: 6px; color: var(--text-main); }
+    .app-sub-desc { font-size: 13px; color: var(--text-sub); line-height: 1.5; }
     .form-group { margin-bottom: 14px; }
-    .form-group label {
-      display: block;
-      font-size: 13px;
-      font-weight: bold;
-      color: var(--text-sub);
-      margin-bottom: 5px;
-    }
-    .form-control {
-      width: 100%;
-      padding: 10px 12px;
-      background: var(--input-bg);
-      color: var(--text-main);
-      border: 1px solid var(--border-col);
-      border-radius: 10px;
-      font-size: 15px;
-      font-family: inherit;
-      outline: none;
-    }
+    .form-group label { display: block; font-size: 13px; font-weight: bold; color: var(--text-sub); margin-bottom: 5px; }
+    .form-control { width: 100%; padding: 10px 12px; background: var(--input-bg); color: var(--text-main); border: 1px solid var(--border-col); border-radius: 10px; font-size: 15px; font-family: inherit; outline: none; }
     .form-control:focus { border-color: #3498db; }
     #contact-status { font-size: 13px; font-weight: bold; margin-top: 12px; display: none; }
-    footer {
-      text-align: center;
-      padding: 24px 20px;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
+    footer { text-align: center; padding: 24px 20px; font-size: 12px; color: var(--text-muted); }
     .legal-links { display: flex; justify-content: center; gap: 16px; margin-bottom: 10px; }
     .legal-btn { background: none; border: none; color: #3b82f6; text-decoration: underline; font-size: 12px; cursor: pointer; }
     #legal-modal { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.8); z-index: 999; justify-content: center; align-items: center; padding: 20px; }
@@ -304,48 +202,56 @@
       <div class="card-header">
         <h2>🚀 グループアプリ・ツール一覧</h2>
       </div>
-      <p>Your Communication Group では、日常のやり取りや情報共有を便利にするWebツールを開発・運営しています。</p>
+      <p>Your Communication Group が提供するWebアプリは、すべてiOS / Androidの「ホーム画面に追加」でアプリとして使えます。</p>
+
+      <div class="app-sub-item">
+        <div class="app-sub-title">
+          <span>✉️ your mail（Webメール）</span>
+          <span class="badge-live">● 公開中</span>
+        </div>
+        <div class="app-sub-desc">iOS / Android両対応。5桁番号の専用アドレス（00000@yourmail.ID）で件名・本文付きのメールをリアルタイム送受信できます。</div>
+        <a href="mail.html" class="btn btn-sm btn-blue">your mail を開く</a>
+      </div>
+
+      <div class="app-sub-item">
+        <div class="app-sub-title">
+          <span>📅 your schedule（日程調整）</span>
+          <span class="badge-live">● 公開中</span>
+        </div>
+        <div class="app-sub-desc">ログイン不要。5桁番号（000.00.yourschedule.ID）でみんなの予定の「〇・△・×」を集計し、ベスト候補日を自動判定します。</div>
+        <a href="schedule.html" class="btn btn-sm btn-green">your schedule を開く</a>
+      </div>
+
       <div class="app-sub-item">
         <div class="app-sub-title">
           <span>📝 your memo（共有メモ帳）</span>
           <span class="badge-live">● 公開中</span>
         </div>
-        <div class="app-sub-desc">5桁の合言葉（000.00.yourmemo.ID）を入れるだけで、友達や家族とメモや買い物リストをリアルタイムで共有・編集できます。</div>
-        <a href="memo.html" class="btn btn-amber">your memo を開く</a>
-      </div>
-      <div class="app-sub-item">
-        <div class="app-sub-title">
-          <span>📅 your schedule（日程調整ツール）</span>
-          <span class="badge-soon">企画中</span>
-        </div>
-        <div class="app-sub-desc">ログイン不要でURLをグループに貼るだけで、みんなの空いている日を〇△×で集計できるスケジュール調整ツール。</div>
+        <div class="app-sub-desc">5桁番号（000.00.yourmemo.ID）を入れるだけで、友達や家族とメモや買い物リストをリアルタイムで共同編集できます。</div>
+        <a href="memo.html" class="btn btn-sm btn-amber">your memo を開く</a>
       </div>
     </div>
 
     <div class="card">
       <div class="card-header">
-        <h2>📖 your chat の使い方（3ステップ）</h2>
+        <h2>📖 基本の使い方（3ステップ）</h2>
       </div>
       <ul class="step-list">
-        <li><span class="step-badge">STEP 1</span><strong>名前を決める</strong>：初回起動時にチャットで使うニックネームを入力します（いつでも変更可能）。</li>
-        <li><span class="step-badge">STEP 2</span><strong>合言葉（5桁番号）で入室</strong>：「合言葉」ボタンから5桁の数字を入力するか、自動発行して友達に教えます。</li>
-        <li><span class="step-badge">STEP 3</span><strong>ホーム画面に追加</strong>：Safariの共有ボタン（□に↑）から「ホーム画面に追加」すると、普通のアプリのように使えます。</li>
+        <li><span class="step-badge">STEP 1</span><strong>アプリを開く</strong>：使いたいアプリを開き、初回にニックネームや5桁番号を決めます。</li>
+        <li><span class="step-badge">STEP 2</span><strong>5桁番号を共有</strong>：発行された5桁の数字を友達に教えるだけで、同じ部屋やアドレスでつながれます。</li>
+        <li><span class="step-badge">STEP 3</span><strong>ホーム画面に追加</strong>：ブラウザのメニューから「ホーム画面に追加」すると、普通のスマホアプリのように起動できます。</li>
       </ul>
     </div>
 
     <div class="card">
       <div class="card-header">
-        <h2>✨ 主な機能・特徴</h2>
+        <h2>✨ グループ共通の特徴</h2>
       </div>
       <div class="feature-grid">
-        <div class="feature-item">🔢 5桁番号の専用ルーム</div>
-        <div class="feature-item">📊 リアルタイム投票</div>
-        <div class="feature-item">🤫 秘密メッセージ</div>
-        <div class="feature-item">✏️ お絵かき＆写真送信</div>
-        <div class="feature-item">⚡ ワンタップ定型文</div>
-        <div class="feature-item">⛩️ おみくじ＆じゃんけん</div>
-        <div class="feature-item">↩️ 引用返信＆ピン留め</div>
-        <div class="feature-item">🎨 3種類のテーマ切替</div>
+        <div class="feature-item">📱 iOS / Android 両対応</div>
+        <div class="feature-item">🔢 5桁番号で簡単接続</div>
+        <div class="feature-item">⚡ リアルタイム自動同期</div>
+        <div class="feature-item">🌓 ダークモード対応</div>
       </div>
     </div>
 
@@ -396,33 +302,14 @@
   <script>
     (function() {
       const c = document.createElement("canvas");
-      c.width = 180;
-      c.height = 180;
+      c.width = 180; c.height = 180;
       const g = c.getContext("2d");
-
       const grad = g.createLinearGradient(0, 0, 180, 180);
-      grad.addColorStop(0, "#3498db");
-      grad.addColorStop(1, "#2ecc71");
-      g.fillStyle = grad;
-      g.fillRect(0, 0, 180, 180);
-
-      g.strokeStyle = "#ffffff";
-      g.lineWidth = 16;
-      g.lineCap = "round";
-      g.lineJoin = "round";
-      g.beginPath();
-      g.moveTo(58, 56);
-      g.lineTo(90, 96);
-      g.lineTo(122, 56);
-      g.moveTo(90, 96);
-      g.lineTo(90, 130);
-      g.stroke();
-
-      g.fillStyle = "#ffffff";
-      g.beginPath();
-      g.arc(130, 124, 11, 0, Math.PI * 2);
-      g.fill();
-
+      grad.addColorStop(0, "#3498db"); grad.addColorStop(1, "#2ecc71");
+      g.fillStyle = grad; g.fillRect(0, 0, 180, 180);
+      g.strokeStyle = "#ffffff"; g.lineWidth = 16; g.lineCap = "round"; g.lineJoin = "round";
+      g.beginPath(); g.moveTo(58, 56); g.lineTo(90, 96); g.lineTo(122, 56); g.moveTo(90, 96); g.lineTo(90, 130); g.stroke();
+      g.fillStyle = "#ffffff"; g.beginPath(); g.arc(130, 124, 11, 0, Math.PI * 2); g.fill();
       document.getElementById("group-logo").src = c.toDataURL("image/png");
 
       const user = "saneyukisugawara0827-creator";
@@ -480,43 +367,28 @@
 
     const termsHtml = `
       <h3>第1条（適用）</h3>
-      <p>本規約は、Your Communication Group（以下「当グループ」）が提供するWebサービスおよび「your chat」「your memo」（以下「本サービス」）の利用条件を定めるものです。</p>
+      <p>本規約は、Your Communication Group（以下「当グループ」）が提供する「your chat」「your mail」「your schedule」「your memo」（以下「本サービス」）の利用条件を定めるものです。</p>
       <h3>第2条（禁止事項）</h3>
-      <p>ユーザーは、本サービスの利用にあたり、以下の行為をしてはなりません。</p>
-      <p>・法令または公序良俗に違反する行為<br>・他者への誹謗中傷、嫌がらせ、プライバシー侵害にあたる投稿<br>・個人情報（住所、電話番号、パスワード等）の無断公開<br>・サーバーやネットワークに過度な負荷をかける行為</p>
+      <p>ユーザーは、本サービスの利用にあたり、法令違反、誹謗中傷、迷惑メールの送信、個人情報の無断公開、サーバーへの過度な負荷をかける行為をしてはなりません。</p>
       <h3>第3条（免責事項）</h3>
-      <p>本サービスは現状有姿で提供されるものとし、通信障害・データ消失・ユーザー間のトラブル等について、当グループは一切の責任を負いません。チャットおよびメモ内のデータはルーム参加者によって削除される場合があります。</p>
-      <h3>第4条（規約の変更）</h3>
-      <p>当グループは、必要と判断した場合にはユーザーに通知することなく本規約を変更できるものとします。</p>
+      <p>本サービスは現状有姿で提供されるものとし、通信障害・データ消失・ユーザー間のトラブル等について当グループは一切の責任を負いません。</p>
     `;
 
     const privacyHtml = `
       <h3>1. 取得する情報</h3>
-      <p>本サービスでは、会員登録やメールアドレスの登録は不要です。利用時にユーザーが任意で設定したニックネーム、ルーム番号、送信されたメッセージ・メモ・画像データ、およびお問い合わせフォームに入力された内容のみを取り扱います。</p>
-      <h3>2. 端末内保存（LocalStorage）の利用</h3>
-      <p>ニックネーム、テーマ設定、合言葉の履歴を保持するため、お使いのブラウザ内の保存領域（LocalStorage）を使用します。これらはブラウザの設定からいつでも削除できます。</p>
-      <h3>3. データの保存と外部サービス</h3>
-      <p>チャット・メモデータおよびお問い合わせ内容は、Google社の提供する「Firebase Realtime Database」を通じて送受信・保存されます。秘密性の高い個人情報やパスワード等は書き込まないようご注意ください。</p>
-      <h3>4. 第三者への提供</h3>
-      <p>法令に基づく場合を除き、取得した情報を第三者に提供することはありません。</p>
+      <p>本サービスは会員登録不要です。利用時にユーザーが任意で入力したニックネーム、5桁番号、メッセージ・メール・日程・メモデータ、およびお問い合わせ内容のみを取り扱います。</p>
+      <h3>2. 端末内保存と外部サービス</h3>
+      <p>設定保持のためブラウザのLocalStorageを使用し、データのリアルタイム同期にはGoogle社の「Firebase Realtime Database」を使用しています。</p>
     `;
 
     document.getElementById("open-terms").addEventListener("click", () => {
-      modalTitle.textContent = "利用規約";
-      modalBody.innerHTML = termsHtml;
-      legalModal.style.display = "flex";
+      modalTitle.textContent = "利用規約"; modalBody.innerHTML = termsHtml; legalModal.style.display = "flex";
     });
     document.getElementById("open-privacy").addEventListener("click", () => {
-      modalTitle.textContent = "プライバシーポリシー";
-      modalBody.innerHTML = privacyHtml;
-      legalModal.style.display = "flex";
+      modalTitle.textContent = "プライバシーポリシー"; modalBody.innerHTML = privacyHtml; legalModal.style.display = "flex";
     });
-    document.getElementById("modal-close").addEventListener("click", () => {
-      legalModal.style.display = "none";
-    });
-    legalModal.addEventListener("click", e => {
-      if (e.target === legalModal) legalModal.style.display = "none";
-    });
+    document.getElementById("modal-close").addEventListener("click", () => { legalModal.style.display = "none"; });
+    legalModal.addEventListener("click", e => { if (e.target === legalModal) legalModal.style.display = "none"; });
 
     const contactForm = document.getElementById("contact-form");
     const statusEl = document.getElementById("contact-status");
@@ -528,9 +400,7 @@
       const msgVal = document.getElementById("c-msg").value.trim();
       if (!nameVal || !msgVal) return;
 
-      submitBtn.disabled = true;
-      submitBtn.textContent = "送信中...";
-
+      submitBtn.disabled = true; submitBtn.textContent = "送信中...";
       try {
         const pid = "your-chat-d7d75";
         const dbUrl = "https://" + pid + "-default-rtdb.firebaseio" + ".com/inquiries.json";
@@ -542,20 +412,16 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ name: nameVal, message: msgVal, time: dateStr })
         });
-
         if (!res.ok) throw new Error("送信エラー");
 
-        statusEl.style.display = "block";
-        statusEl.style.color = "#16a34a";
+        statusEl.style.display = "block"; statusEl.style.color = "#16a34a";
         statusEl.textContent = "✅ お問い合わせを受け付けました！ありがとうございます。";
         contactForm.reset();
       } catch (err) {
-        statusEl.style.display = "block";
-        statusEl.style.color = "#dc2626";
+        statusEl.style.display = "block"; statusEl.style.color = "#dc2626";
         statusEl.textContent = "❌ 送信に失敗しました。時間をおいて再度お試しください。";
       } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "送信する";
+        submitBtn.disabled = false; submitBtn.textContent = "送信する";
       }
     });
   </script>
