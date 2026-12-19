@@ -67,7 +67,7 @@
     }
     .card h2 {
       font-size: 18px;
-      margin-bottom: 8px;
+      margin-bottom: 12px;
       color: #0f172a;
     }
     .card p {
@@ -85,7 +85,69 @@
       font-size: 14px;
       padding: 12px 24px;
       border-radius: 12px;
+      border: none;
       cursor: pointer;
+    }
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+    }
+    .step-list li {
+      background: #f1f5f9;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border-left: 4px solid #3498db;
+      color: #334155;
+    }
+    .step-badge {
+      font-weight: bold;
+      color: #2563eb;
+      margin-right: 6px;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .feature-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: bold;
+      color: #1e293b;
+    }
+    .form-group {
+      margin-bottom: 14px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+    }
+    .form-control:focus {
+      border-color: #3498db;
+    }
+    #contact-status {
+      font-size: 13px;
+      font-weight: bold;
+      margin-top: 12px;
+      display: none;
     }
     footer {
       text-align: center;
@@ -107,20 +169,59 @@
   <main>
     <div class="card">
       <h2>💬 your chat (ver.1.7)</h2>
-      <p>合言葉（000.00.yourchat.ID）で今すぐつながる、シンプル＆高機能なリアルタイムチャットサービスです。</p>
+      <p>アプリストアからのインストールや面倒な会員登録は一切不要。5桁の数字（000.00.yourchat.ID）で友達と今すぐつながるリアルタイムチャットです。</p>
       <a id="chat-link-btn" href="#" class="btn">your chat を開く</a>
     </div>
 
     <div class="card">
+      <h2>📖 使い方ガイド（3ステップ）</h2>
+      <ul class="step-list">
+        <li><span class="step-badge">STEP 1</span><strong>名前を決める</strong>：初回起動時にチャットで使うニックネームを入力します（いつでも変更可能）。</li>
+        <li><span class="step-badge">STEP 2</span><strong>合言葉（5桁番号）で入室</strong>：「合言葉」ボタンから5桁の数字を入力するか、自動発行して友達に教えます。</li>
+        <li><span class="step-badge">STEP 3</span><strong>ホーム画面に追加</strong>：Safariの共有ボタン（□に↑）から「ホーム画面に追加」すると、普通のアプリのように使えます。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>✨ 主な機能・特徴</h2>
+      <div class="feature-grid">
+        <div class="feature-item">🔢 5桁番号の専用ルーム</div>
+        <div class="feature-item">📊 リアルタイム投票</div>
+        <div class="feature-item">🤫 秘密メッセージ</div>
+        <div class="feature-item">✏️ お絵かき＆写真送信</div>
+        <div class="feature-item">⚡ ワンタップ定型文</div>
+        <div class="feature-item">⛩️ おみくじ＆じゃんけん</div>
+        <div class="feature-item">↩️ 引用返信＆ピン留め</div>
+        <div class="feature-item">🎨 3種類のテーマ切替</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>✉️ お問い合わせ・ご要望</h2>
+      <p>不具合の報告や「こんな機能が欲しい！」というアイデアがあれば、こちらからいつでもお送りください。</p>
+      <form id="contact-form">
+        <div class="form-group">
+          <label for="c-name">お名前（ニックネーム）</label>
+          <input type="text" id="c-name" class="form-control" placeholder="例：ゲスト" required>
+        </div>
+        <div class="form-group">
+          <label for="c-msg">お問い合わせ内容</label>
+          <textarea id="c-msg" class="form-control" rows="4" placeholder="ご意見・ご要望を入力してください..." required></textarea>
+        </div>
+        <button type="submit" id="c-submit-btn" class="btn">送信する</button>
+        <div id="contact-status"></div>
+      </form>
+    </div>
+
+    <div class="card">
       <h2>📌 グループについて</h2>
-      <p>人と人とのコミュニケーションをもっと楽しく、身近にするWebツールやアプリを開発・運営しています。</p>
+      <p style="margin-bottom:0;">人と人とのコミュニケーションをもっと楽しく、身近にするWebツールやアプリを開発・運営しています。</p>
     </div>
   </main>
 
   <footer>
     &copy; 2026 Your Communication Group
   </footer>
-
   <script>
     (function() {
       const c = document.createElement("canvas");
@@ -158,6 +259,47 @@
       const repo = "/Your-chat-ver.1.7/";
       document.getElementById("chat-link-btn").href = "https://" + user + domain + repo;
     })();
+
+    const contactForm = document.getElementById("contact-form");
+    const statusEl = document.getElementById("contact-status");
+    const submitBtn = document.getElementById("c-submit-btn");
+
+    contactForm.addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const nameVal = document.getElementById("c-name").value.trim();
+      const msgVal = document.getElementById("c-msg").value.trim();
+      if (!nameVal || !msgVal) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "送信中...";
+
+      try {
+        const pid = "your-chat-d7d75";
+        const dbUrl = "https://" + pid + "-default-rtdb.firebaseio" + ".com/inquiries.json";
+        const now = new Date();
+        const dateStr = now.getFullYear() + "/" + (now.getMonth() + 1) + "/" + now.getDate() + " " + now.getHours().toString().padStart(2, "0") + ":" + now.getMinutes().toString().padStart(2, "0");
+
+        const res = await fetch(dbUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: nameVal, message: msgVal, time: dateStr })
+        });
+
+        if (!res.ok) throw new Error("送信エラー");
+
+        statusEl.style.display = "block";
+        statusEl.style.color = "#16a34a";
+        statusEl.textContent = "✅ お問い合わせを受け付けました！ありがとうございます。";
+        contactForm.reset();
+      } catch (err) {
+        statusEl.style.display = "block";
+        statusEl.style.color = "#dc2626";
+        statusEl.textContent = "❌ 送信に失敗しました。時間をおいて再度お試しください。";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "送信する";
+      }
+    });
   </script>
 </body>
 </html>
