@@ -17,23 +17,45 @@
     header {
       background: #1e293b;
       color: #ffffff;
-      padding: 24px 20px;
+      padding: 36px 20px 30px;
       text-align: center;
     }
+    .logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    #group-logo {
+      width: 76px;
+      height: 76px;
+      border-radius: 20px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+    }
+    .logo-text {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: #ffffff;
+    }
     header h1 {
-      font-size: 22px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #e2e8f0;
       letter-spacing: 0.5px;
     }
     header p {
-      font-size: 13px;
+      font-size: 12px;
       color: #94a3b8;
-      margin-top: 6px;
+      margin-top: 4px;
+      font-family: monospace;
     }
     main {
       flex: 1;
       max-width: 600px;
       width: 100%;
-      margin: 30px auto;
+      margin: 28px auto;
       padding: 0 20px;
     }
     .card {
@@ -63,6 +85,7 @@
       font-size: 14px;
       padding: 12px 24px;
       border-radius: 12px;
+      cursor: pointer;
     }
     footer {
       text-align: center;
@@ -74,15 +97,18 @@
 </head>
 <body>
   <header>
+    <div class="logo-wrap">
+      <img id="group-logo" src="" alt="YOUR Logo">
+      <span class="logo-text">YOUR</span>
+    </div>
     <h1>Your Communication Group</h1>
     <p>yourcommunicationgroup.com</p>
   </header>
-
   <main>
     <div class="card">
-      <h2>💬 your chat</h2>
+      <h2>💬 your chat (ver.1.7)</h2>
       <p>合言葉（000.00.yourchat.ID）で今すぐつながる、シンプル＆高機能なリアルタイムチャットサービスです。</p>
-      <a href="https://github.io" class="btn">your chat を開く</a>
+      <a id="chat-link-btn" href="#" class="btn">your chat を開く</a>
     </div>
 
     <div class="card">
@@ -94,23 +120,44 @@
   <footer>
     &copy; 2026 Your Communication Group
   </footer>
-</body>
-</html>
-  <main>
-    <div class="card">
-      <h2>💬 your chat</h2>
-      <p>合言葉（000.00.yourchat.ID）で今すぐつながる、シンプル＆高機能なリアルタイムチャットサービスです。</p>
-      <a href="https://github.io" class="btn">your chat を開く</a>
-    </div>
 
-    <div class="card">
-      <h2>📌 グループについて</h2>
-      <p>人と人とのコミュニケーションをもっと楽しく、身近にするWebツールやアプリを開発・運営しています。</p>
-    </div>
-  </main>
+  <script>
+    (function() {
+      const c = document.createElement("canvas");
+      c.width = 180;
+      c.height = 180;
+      const g = c.getContext("2d");
 
-  <footer>
-    &copy; 2026 Your Communication Group
-  </footer>
+      const grad = g.createLinearGradient(0, 0, 180, 180);
+      grad.addColorStop(0, "#3498db");
+      grad.addColorStop(1, "#2ecc71");
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 180, 180);
+
+      g.strokeStyle = "#ffffff";
+      g.lineWidth = 16;
+      g.lineCap = "round";
+      g.lineJoin = "round";
+      g.beginPath();
+      g.moveTo(58, 56);
+      g.lineTo(90, 96);
+      g.lineTo(122, 56);
+      g.moveTo(90, 96);
+      g.lineTo(90, 130);
+      g.stroke();
+
+      g.fillStyle = "#ffffff";
+      g.beginPath();
+      g.arc(130, 124, 11, 0, Math.PI * 2);
+      g.fill();
+
+      document.getElementById("group-logo").src = c.toDataURL("image/png");
+
+      const user = "saneyukisugawara0827-creator";
+      const domain = ".github" + ".io";
+      const repo = "/Your-chat-ver.1.7/";
+      document.getElementById("chat-link-btn").href = "https://" + user + domain + repo;
+    })();
+  </script>
 </body>
 </html>
